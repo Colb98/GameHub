@@ -28,3 +28,10 @@ games.{$DOMAIN} {
 	header Cache-Control "public, max-age=3600"
 	header X-Content-Type-Options "nosniff"
 }
+
+# The game server of Dice Bonk, a mobile game. Its container runs beside
+# GameHub on this VPS and joins its network; only ports 80 and 443 are shared.
+dicebonk.thdev.me {
+	encode gzip
+	reverse_proxy dicebonk-api:8787
+}
